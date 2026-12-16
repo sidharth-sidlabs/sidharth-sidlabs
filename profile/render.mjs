@@ -124,8 +124,13 @@ for (const theme of ['light', 'dark']) {
   await buildCard('header', 1280, 420, `${config.name} — ${config.role}`, theme, fullChars, async () => {
     const face = await faceGrid(p);
     let graph = '';
-    for (let i = 0; i < 260; i++) { const x = 540 + (i % 26) * 23, y = 48 + Math.floor(i / 26) * 23, on = ((i * 19 + Math.floor(i / 7) * 23) % 7) > 2; graph += rect(x, y, 15, 15, on ? p[1 + ((i * 13) % 4)] : p[0], 'sq', `style="--i:${i}"`); }
-    return `<defs><linearGradient id="glow-${theme}"><stop stop-color="${p[4]}" stop-opacity="0"/><stop offset=".5" stop-color="${p[4]}" stop-opacity=".5"/><stop offset="1" stop-color="${p[4]}" stop-opacity="0"/></linearGradient></defs><rect x="44" y="34" width="352" height="352" rx="18" fill="${p[0]}"/>${face}<g>${graph}</g><rect class="sweep" x="540" y="55" width="170" height="270" fill="url(#glow-${theme})" style="animation:sweep 12s ease-in-out infinite"/>${pixelName(config.name, 570, 122, 10, 3, theme)}${wrapText(config.role, 48).map((line, i) => text(544, 235 + i * 23, line, 15)).join('')}${text(544, 289, config.location, 16, 'muted')}${label(theme, 544, 72, 'Flutter / React / AI-assisted development')}${label(theme, 544, 344, 'Kasaragod · India')}${text(1092, 388, '01 / 09', 12, 'muted')}`;
+    for (let i = 0; i < 182; i++) {
+      const x = 540 + (i % 26) * 23, y = 48 + Math.floor(i / 26) * 23;
+      const inName = x < 805 && x + 15 > 560 && y < 205 && y + 15 > 112;
+      const on = ((i * 19 + Math.floor(i / 7) * 23) % 7) > 2;
+      if (!inName) graph += rect(x, y, 15, 15, on ? p[1 + ((i * 13) % 4)] : p[0], 'sq', `style="--i:${i}"`);
+    }
+    return `<defs><linearGradient id="glow-${theme}"><stop stop-color="${p[4]}" stop-opacity="0"/><stop offset=".5" stop-color="${p[4]}" stop-opacity=".5"/><stop offset="1" stop-color="${p[4]}" stop-opacity="0"/></linearGradient></defs><rect x="44" y="34" width="352" height="352" rx="18" fill="${p[0]}"/>${face}<g>${graph}</g><rect class="sweep" x="540" y="55" width="170" height="165" fill="url(#glow-${theme})" style="animation:sweep 12s ease-in-out infinite"/>${pixelName(config.name, 570, 122, 10, 3, theme)}${wrapText(config.role, 48).map((line, i) => text(544, 235 + i * 27, line, 21)).join('')}${text(544, 295, config.location, 18, 'muted')}${label(theme, 544, 72, 'Flutter / React / AI-assisted development')}${label(theme, 544, 344, 'Kasaragod · India')}${text(1092, 388, '01 / 09', 14, 'muted')}`;
   });
 
   await buildCard('about', 1280, 330, 'About — recent commits', theme, fullChars, async () => {
@@ -133,7 +138,7 @@ for (const theme of ['light', 'dark']) {
     let out = label(theme, 44, 48, 'git log --graph --oneline --decorate') + text(44, 78, '$ git log --graph --oneline --decorate -4', 14, 'muted');
     msgs.forEach((entry, i) => {
       const y = 126 + i * 47, hash = Array.from(entry.message).reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7).toString(16).padStart(7, '0').slice(-7);
-      out += `<path d="M58 ${y - 10}v42" stroke="${p[3]}" stroke-width="2"/>` + text(52, y, '*', 17, 'ink') + text(82, y, hash, 14, 'muted') + text(158, y, entry.message.slice(0, 72) + (entry.message.length > 72 ? '…' : ''), 15) + text(1010, y, entry.date, 12, 'muted') + (i === 0 ? text(1110, y, '(HEAD -> main)', 12, 'ink') : '');
+      out += `<path d="M58 ${y - 10}v42" stroke="${p[3]}" stroke-width="2"/>` + text(52, y, '*', 19, 'ink') + text(82, y, hash, 16, 'muted') + text(158, y, entry.message.slice(0, 66) + (entry.message.length > 66 ? '…' : ''), 18) + text(1010, y, entry.date, 14, 'muted') + (i === 0 ? text(1110, y, '(HEAD -> main)', 14, 'ink') : '');
     });
     return out;
   });
@@ -142,17 +147,17 @@ for (const theme of ['light', 'dark']) {
     let out = label(theme, 38, 38, 'Stack · tools I build with');
     config.stack.forEach((name, i) => {
       const x = 36 + (i % 8) * 153, y = 56 + Math.floor(i / 8) * 103;
-      out += `<g class="tile" style="--i:${i}">${rect(x, y, 137, 86, p[0], '', `stroke="${colors[theme].border}" stroke-width="1"`)}${iconSvg(name, x + 17, y + 18, 30, colors[theme].text)}${text(x + 16, y + 68, name, 12)}</g>`;
+      out += `<g class="tile" style="--i:${i}">${rect(x, y, 137, 86, p[0], '', `stroke="${colors[theme].border}" stroke-width="1"`)}${iconSvg(name, x + 17, y + 15, 30, colors[theme].text)}${text(x + 10, y + 69, name, 14)}</g>`;
     });
     return out;
   });
 
   await buildCard('stats', 630, 330, 'GitHub statistics', theme, fullChars, async () => {
-    const rows = [['COMMITS', stats.commits], ['PULL REQUESTS', stats.pullRequests], ['ISSUES', stats.issues], ['STARS', stats.stars], ['REPOSITORIES', stats.repos]];
+    const rows = [['COMMITS', stats.commits], ['PRS', stats.pullRequests], ['ISSUES', stats.issues], ['STARS', stats.stars], ['REPOS', stats.repos]];
     let out = label(theme, 28, 38, 'GitHub activity') + sampleTag(theme, 490, 38);
     rows.forEach(([name, value], i) => {
-      const x = 36 + i * 116, n = Math.max(1, Math.ceil(Math.log10(Number(value) + 1) * 3.2)), h = Math.min(148, n * 22), y = 238 - h;
-      out += text(x, 76, fmt(value), 17, 'ink') + label(theme, x, 288, name);
+      const x = 36 + i * 116, n = Math.max(1, Math.ceil(Math.log10(Number(value) + 1) * 4) + (Number(value) > 0 ? 1 : 0)), h = Math.min(148, n * 22), y = 238 - h;
+      out += text(x, y - 10, fmt(value), 20, 'ink') + text(x, 288, name, 14, 'muted', 'letter-spacing=".6"');
       for (let b = 0; b < n; b++) out += rect(x, y + b * 22, 67, 17, p[1 + (b % 4)], 'sq', `style="--i:${i * 8 + b}"`);
     });
     return out;
@@ -168,7 +173,7 @@ for (const theme of ['light', 'dark']) {
       const x = 30 + (i % 10) * 31, y = 62 + Math.floor(i / 10) * 25;
       out += rect(x, y, 21, 18, i < all.length ? p[1 + all[i] % 4] : p[0], 'sq', `style="--i:${i}"`);
     }
-    langs.forEach((lang, i) => { const x = 30 + (i % 2) * 285, y = 331 - Math.ceil(langs.length / 2) * 22 + Math.floor(i / 2) * 22; out += `<circle cx="${x + 5}" cy="${y - 5}" r="5" fill="${p[1 + i]}"/>${text(x + 18, y, `${lang.name} · ${pct[i]}%`, 12)}`; });
+    langs.forEach((lang, i) => { const x = 30 + (i % 2) * 285, y = 331 - Math.ceil(langs.length / 2) * 24 + Math.floor(i / 2) * 24; out += `<circle cx="${x + 5}" cy="${y - 5}" r="6" fill="${p[1 + i]}"/>${text(x + 18, y, `${lang.name} · ${pct[i]}%`, 15)}`; });
     return out;
   });
 
@@ -177,21 +182,24 @@ for (const theme of ['light', 'dark']) {
     let out = label(theme, 34, 36, 'Contribution calendar · last 12 months') + sampleTag(theme, 1070, 36);
     const longestStart = stats.longestStreakStart ? new Date(`${stats.longestStreakStart}T00:00:00Z`) : null;
     const highlighted = longestStart ? Array.from({ length: stats.longestStreak }, (_, i) => new Date(longestStart.getTime() + i * 86400000).toISOString().slice(0, 10)) : [];
-    out += calendarCells(days, 42, 70, 12, 3, 53, theme, 8, startIndex, highlighted);
-    out += label(theme, 925, 78, 'TOTAL CONTRIBUTIONS') + text(925, 110, fmt(stats.contributions), 24);
-    out += label(theme, 925, 152, 'CURRENT STREAK') + text(925, 184, `${fmt(stats.currentStreak)} days`, 21);
-    out += label(theme, 925, 222, 'LONGEST STREAK') + text(925, 254, `${fmt(stats.longestStreak)} days`, 21);
-    out += text(925, 278, `${stats.longestStreakStart ?? '—'} → ${stats.longestStreakEnd ?? '—'}`, 11, 'muted');
+    out += calendarCells(days, 42, 70, 14, 2, 53, theme, 8, startIndex, highlighted);
+    out += label(theme, 925, 78, 'TOTAL CONTRIBUTIONS') + text(925, 110, fmt(stats.contributions), 28);
+    out += label(theme, 925, 152, 'CURRENT STREAK') + text(925, 184, `${fmt(stats.currentStreak)} days`, 24);
+    out += label(theme, 925, 222, 'LONGEST STREAK') + text(925, 254, `${fmt(stats.longestStreak)} days`, 24);
+    out += text(925, 278, `${stats.longestStreakStart ?? '—'} → ${stats.longestStreakEnd ?? '—'}`, 13, 'muted');
     return out;
   });
 
-  await buildCard('projects-heading', 1280, 88, 'Selected projects', theme, fullChars, async () => `${label(theme, 34, 42, 'Selected projects')} ${text(235, 42, 'Personal builds · private repos may require access', 14, 'muted')}`);
+  await buildCard('projects-heading', 1280, 88, 'Selected projects', theme, fullChars, async () => `${label(theme, 34, 42, 'Selected projects')} ${text(235, 42, 'Personal builds · private repos may require access', 18, 'muted')}`);
   for (let i = 0; i < config.projects.length; i++) {
     const project = config.projects[i];
     await buildCard(`project-${i + 1}`, 630, 220, project.name, theme, fullChars, async () => {
-      let out = label(theme, 26, 33, 'PROJECT') + text(26, 65, project.name, 21) + text(26, 98, project.description.slice(0, 66) + (project.description.length > 66 ? '…' : ''), 12, 'muted') + text(26, 117, project.description.slice(66, 130), 12, 'muted');
-      out += `<circle cx="34" cy="148" r="5" fill="${p[3]}"/>${text(48, 153, project.language, 12)}`;
-      project.tags.slice(0, 3).forEach((tag, j) => { const x = 26 + j * 187; out += rect(x, 169, Math.min(172, tag.length * 8 + 22), 30, p[0], '', `stroke="${colors[theme].border}" stroke-width="1"`) + text(x + 10, 189, tag, 11, 'ink'); });
+      const descriptionLines = wrapText(project.description, 56);
+      const description = descriptionLines.slice(0, 2);
+      if (descriptionLines.length > 2) description[1] = `${description[1].slice(0, 54)}…`;
+      let out = label(theme, 26, 33, 'PROJECT') + text(26, 65, project.name, 24) + description.map((line, row) => text(26, 98 + row * 22, line, 15, 'muted')).join('');
+      out += `<circle cx="34" cy="151" r="6" fill="${p[3]}"/>${text(48, 156, project.language, 15)}`;
+      project.tags.slice(0, 3).forEach((tag, j) => { const x = 26 + j * 187; out += rect(x, 169, Math.min(172, tag.length * 8 + 22), 30, p[0], '', `stroke="${colors[theme].border}" stroke-width="1"`) + text(x + 10, 190, tag, 14, 'ink'); });
       return out;
     });
   }
@@ -202,7 +210,7 @@ for (const theme of ['light', 'dark']) {
   }
 
   await buildCard('footer', 1280, 100, 'Everything up-to-date', theme, fullChars, async () => {
-    let out = text(34, 40, '$ git push origin main', 14) + text(34, 70, 'Everything up-to-date', 14, 'muted');
+    let out = text(34, 40, '$ git push origin main', 18) + text(34, 72, 'Everything up-to-date', 18, 'muted');
     for (let i = 0; i < 44; i++) out += rect(360 + i * 18, 43, 12, 12, p[(i % 4) + 1], 'sq', `style="--i:${i}"`);
     return out;
   });
