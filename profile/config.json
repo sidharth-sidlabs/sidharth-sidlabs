@@ -1,0 +1,54 @@
+{
+  "username": "sidharth-sidlabs",
+  "name": "SID",
+  "role": "Flutter and React developer focused on AI-assisted full-stack development",
+  "location": "Kasaragod, India",
+  "photo": "profile/avatar.jpg",
+  "about": [
+    { "message": "Building end-to-end products with FastAPI, Supabase, Firebase, and AI-assisted workflows; researching finance and business software problems.", "date": "2026-12-16" },
+    { "message": "Practicing agent-driven development, prompt and spec writing, and reviewing generated code for correctness and security.", "date": "2026-12-16" },
+    { "message": "Built Kerala CivicLink, The Unheard, and Red String; shipped 3+ Flutter apps for government and autonomous bodies.", "date": "2026-10-31" },
+    { "message": "Began professional development work.", "date": "2023-10-01" }
+  ],
+  "stack": ["Flutter", "Dart", "React", "TypeScript", "FastAPI", "Python", "Supabase", "PostgreSQL", "Firebase", "Kotlin", "Jetpack Compose", "Tailwind CSS", "Vite", "GetX", "Framer Motion", "Git"],
+  "projects": [
+    {
+      "name": "Kerala CivicLink",
+      "url": "https://github.com/sidharthsid2001/Kerala-Government-Civic-Platform",
+      "description": "Full-stack civic reporting platform with grievance tracking and real-time resolution monitoring.",
+      "language": "Python",
+      "tags": ["FastAPI", "React", "Supabase"]
+    },
+    {
+      "name": "The Unheard",
+      "url": "https://github.com/sidharthsid2001/unheard",
+      "description": "Anonymous letter-exchange platform with real-time messaging, listener verification, and accessible interactive experiences.",
+      "language": "TypeScript",
+      "tags": ["React", "Firebase", "Web Audio"]
+    },
+    {
+      "name": "Red String",
+      "url": "https://github.com/sidharthsid2001/Red-String-Theory",
+      "description": "Android app for location-based social discovery with proximity search, offline-first messaging, and AI-powered relationship insights.",
+      "language": "Kotlin",
+      "tags": ["Jetpack Compose", "PostGIS", "Gemini API"]
+    },
+    {
+      "name": "KMA Radio Kerala",
+      "url": "https://play.google.com/store/search?q=KMA%20Radio%20Kerala&c=apps",
+      "description": "Live radio and podcast streaming app with background playback and real-time alerts.",
+      "language": "Dart",
+      "tags": ["Flutter", "Firebase", "Audio"]
+    }
+  ],
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/sidharth-sidlabs", "icon": "github" },
+    { "label": "LinkedIn", "url": "https://linkedin.com/in/sidharth-a-s", "icon": "linkedin" },
+    { "label": "Email", "url": "mailto:sidharthsouparnika01@gmail.com", "icon": "email" },
+    { "label": "Portfolio", "url": "https://portfolio.sidlabs.work", "icon": "globe" }
+  ],
+  "colors": {
+    "light": { "card": "#FBF3EC", "border": "#EAD3CC", "text": "#1E0B0C", "muted": "#7A5E5A", "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"] },
+    "dark": { "card": "#140A0B", "border": "#2E1A1C", "text": "#FBF3EC", "muted": "#A98F8B", "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"] }
+  }
+}

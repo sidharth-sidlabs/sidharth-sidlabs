@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sidharth · Profile cards preview</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px; color: #1e0b0c; background: #eee1da; font: 14px/1.5 system-ui, sans-serif; }
+    h1, .controls, main { width: min(1280px, 100%); margin-inline: auto; }
+    h1 { margin-block: 0 12px; }
+    .controls { position: sticky; top: 0; padding: 10px 0; background: #eee1da; z-index: 1; }
+    input { position: absolute; opacity: 0; }
+    label { display: inline-block; padding: 7px 12px; border: 1px solid #cdb8b0; border-radius: 8px; cursor: pointer; }
+    #light:checked ~ .controls label[for="light"], #dark:checked ~ .controls label[for="dark"] { background: #1e0b0c; color: #fbf3ec; }
+    section { margin: 12px 0; padding: 14px; border-radius: 12px; background: #fbf3ec; }
+    .row { display: flex; gap: 1.5%; }
+    .row section { width: 49%; }
+    .links { gap: 1.3%; }
+    .links section { width: 23%; }
+    img { display: block; width: 100%; height: auto; }
+    .dark-img { display: none; }
+    #dark:checked ~ main { color: #fbf3ec; }
+    #dark:checked ~ main section { background: #140a0b; }
+    #dark:checked ~ main .light-img { display: none; }
+    #dark:checked ~ main .dark-img { display: block; }
+    @media (max-width: 720px) { body { padding: 12px; } .row { display: block; } .row section, .links section { width: 100%; } }
+  </style>
+</head>
+<body>
+  <h1>Sidharth · Profile cards preview</h1>
+  <input id="light" type="radio" name="theme" checked>
+  <input id="dark" type="radio" name="theme">
+  <div class="controls"><label for="light">Light</label> <label for="dark">Dark</label> · GitHub README width: 1280 px</div>
+  <main>
+    <section><strong>Header</strong><img class="light-img" src="cards/header-light.svg" alt="Light header"><img class="dark-img" src="cards/header-dark.svg" alt="Dark header"></section>
+    <section><strong>About</strong><img class="light-img" src="cards/about-light.svg" alt="Light about card"><img class="dark-img" src="cards/about-dark.svg" alt="Dark about card"></section>
+    <section><strong>Stack</strong><img class="light-img" src="cards/stack-light.svg" alt="Light stack card"><img class="dark-img" src="cards/stack-dark.svg" alt="Dark stack card"></section>
+    <div class="row"><section><strong>Stats</strong><img class="light-img" src="cards/stats-light.svg" alt="Light statistics"><img class="dark-img" src="cards/stats-dark.svg" alt="Dark statistics"></section><section><strong>Languages</strong><img class="light-img" src="cards/languages-light.svg" alt="Light languages"><img class="dark-img" src="cards/languages-dark.svg" alt="Dark languages"></section></div>
+    <section><strong>Contribution streak</strong><img class="light-img" src="cards/streak-light.svg" alt="Light contribution streak"><img class="dark-img" src="cards/streak-dark.svg" alt="Dark contribution streak"></section>
+    <section><strong>Projects</strong><img class="light-img" src="cards/projects-heading-light.svg" alt="Light project heading"><img class="dark-img" src="cards/projects-heading-dark.svg" alt="Dark project heading"></section>
+    <div class="row"><section><img class="light-img" src="cards/project-1-light.svg" alt="Kerala CivicLink, light"><img class="dark-img" src="cards/project-1-dark.svg" alt="Kerala CivicLink, dark"></section><section><img class="light-img" src="cards/project-2-light.svg" alt="The Unheard, light"><img class="dark-img" src="cards/project-2-dark.svg" alt="The Unheard, dark"></section></div>
+    <div class="row"><section><img class="light-img" src="cards/project-3-light.svg" alt="Red String, light"><img class="dark-img" src="cards/project-3-dark.svg" alt="Red String, dark"></section><section><img class="light-img" src="cards/project-4-light.svg" alt="KMA Radio Kerala, light"><img class="dark-img" src="cards/project-4-dark.svg" alt="KMA Radio Kerala, dark"></section></div>
+    <div class="row links"><section><img class="light-img" src="cards/link-1-light.svg" alt="GitHub link, light"><img class="dark-img" src="cards/link-1-dark.svg" alt="GitHub link, dark"></section><section><img class="light-img" src="cards/link-2-light.svg" alt="LinkedIn link, light"><img class="dark-img" src="cards/link-2-dark.svg" alt="LinkedIn link, dark"></section><section><img class="light-img" src="cards/link-3-light.svg" alt="Email link, light"><img class="dark-img" src="cards/link-3-dark.svg" alt="Email link, dark"></section><section><img class="light-img" src="cards/link-4-light.svg" alt="Portfolio link, light"><img class="dark-img" src="cards/link-4-dark.svg" alt="Portfolio link, dark"></section></div>
+    <section><strong>Footer</strong><img class="light-img" src="cards/footer-light.svg" alt="Light footer"><img class="dark-img" src="cards/footer-dark.svg" alt="Dark footer"></section>
+  </main>
+</body>
+</html>
